@@ -28,7 +28,7 @@ internal class AddToolsAndCrests
 
             if (data is LiquidToolData liquidData)
             {
-                ToolMaker.CreateLiquidTool(liquidData.name, liquidData.storageAmount, liquidData.maxRefills, liquidData.color, liquidData.infiniteRefills, liquidData.resource, liquidData.replenishUsage, liquidData.replenishMult, liquidData.FullSprites, liquidData.EmptySprites, data.displayName, data.description);
+                ToolMaker.CreateLiquidTool(liquidData.name, liquidData.type, liquidData.storageAmount, liquidData.maxRefills, liquidData.color, liquidData.infiniteRefills, liquidData.resource, liquidData.replenishUsage, liquidData.replenishMult, liquidData.FullSprites, liquidData.EmptySprites, data.displayName, data.description);
             }
             else
             {

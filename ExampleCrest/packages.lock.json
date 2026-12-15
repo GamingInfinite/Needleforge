@@ -53,9 +53,9 @@
       },
       "Silksong.GameLibs": {
         "type": "Direct",
-        "requested": "[1.2.0-silksong1.0.30000, )",
-        "resolved": "1.2.0-silksong1.0.30000",
-        "contentHash": "2JPRsmFO5dBwLeIHA3kLlEYtu4BQ0Swdp3E4+J35IQGEujW3npMPot83BvY9wd3N7/Ycy2IfWilWC7fx6Sa3bg=="
+        "requested": "[1.2.0-silksong1.1.33339, )",
+        "resolved": "1.2.0-silksong1.1.33339",
+        "contentHash": "mgoSlRO4Tsd622xwqGG/NapeSpVV+I3Fs2AwGuslqu8otZuUdhqFygrc/eZqRboGnBsM0+ApxqHi5ldT821yIg=="
       },
       "Silksong.UnityHelper": {
         "type": "Direct",
@@ -70,9 +70,9 @@
       },
       "UnityEngine.Modules": {
         "type": "Direct",
-        "requested": "[6000.0.50, )",
-        "resolved": "6000.0.50",
-        "contentHash": "hEFz1r4NGzeYXPY2yPh+/btcnwVB6EnEeRjDMCVNi19PD7VvRMvJeu46x1dNH9jYkT0B/ZXuyMBYiuI7YlRnKw=="
+        "requested": "[6000.0.61, )",
+        "resolved": "6000.0.61",
+        "contentHash": "+F5WvEBlcGPOvrDVLhMa/7QI0YK3Xv4epxPWVWuHoBTyqjekloDqSNp8029OaZk7iEdq3ZI9Uf72Ixl7yRfoIw=="
       },
       "BepInEx.BaseLib": {
         "type": "Transitive",
@@ -418,7 +418,7 @@
           "HarmonyX": "[2.9.0, )",
           "Silksong.FsmUtil": "[0.3.17, )",
           "Silksong.PrepatcherPlugin": "[1.4.0, )",
-          "UnityEngine.Modules": "[6000.0.50, )"
+          "UnityEngine.Modules": "[6000.0.61, )"
         }
       }
     }

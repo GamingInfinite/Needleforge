@@ -1,4 +1,5 @@
-﻿using Needleforge.Data;
+﻿using System.Linq;
+using Needleforge.Data;
 using TeamCherry.Localization;
 using UnityEngine;
 
@@ -28,7 +29,8 @@ namespace Needleforge.Makers
         public static ToolItemBasic CreateBasicTool(Sprite? inventorySprite, ToolItemType type, string name,
             LocalisedString displayName, LocalisedString description)
         {
-            ToolItem item = ToolItemManager.Instance.toolItems[62];
+            ToolItem item = ToolItemManager.GetToolByName("Musician Charm")
+                            ?? ToolItemManager.Instance.toolItems[0];
 
 
             ToolItemBasic newTool = ScriptableObject.CreateInstance<ToolItemBasic>();
@@ -70,22 +72,27 @@ namespace Needleforge.Makers
 
         public static void AddCustomTool(ToolItem toolItem)
         {
+            toolItem.inventoryDescriptionMarginOverride ??= new ToolItem.TextMarginOverride();
+            toolItem.inventoryDescriptionMarginOverride.baseMarginOverride ??= new OverrideMargin();
+
             ToolItemManager.Instance.toolItems.Add(toolItem);
 
             NeedleforgePlugin.newTools.Add(toolItem);
         }
 
         //TODO: CreateLiquidTool
-        public static ToolItemStatesLiquid CreateLiquidTool(string name, int storageAmount, int maxRefills,
+        public static ToolItemStatesLiquid CreateLiquidTool(string name, ToolItemType type, int storageAmount, int maxRefills,
             Color fluidColor, string infiniteRefillsPD,
             ToolItem.ReplenishResources resource, ToolItem.ReplenishUsages replenishUsage, float replenishMult,
             StateSprites? full, StateSprites? empty, LocalisedString displayName, LocalisedString description)
         {
-            ToolItemStatesLiquid fleaBrew = (ToolItemStatesLiquid)ToolItemManager.Instance.toolItems[26];
+            ToolItemStatesLiquid fleaBrew = ToolItemManager.GetToolByName("Flea Brew") as ToolItemStatesLiquid
+                                            ?? ToolItemManager.Instance.toolItems.OfType<ToolItemStatesLiquid>().First();
 
             ToolItemStatesLiquid newLiquidTool = ScriptableObject.CreateInstance<ToolItemStatesLiquid>();
 
             newLiquidTool.name = name;
+            newLiquidTool.type = type;
             newLiquidTool.liquidColor = fluidColor;
             newLiquidTool.refillsMax = maxRefills;
             newLiquidTool.baseStorageAmount = storageAmount;
