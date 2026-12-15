@@ -132,11 +132,6 @@ jobs:
         github.event_name == 'workflow_dispatch' &&
         github.event.inputs.force_nuget == 'true'
       )
-    # Do not substitute your NuGet API key in this workflow! Instead, add a secret to your repository
-    # https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
-    env:
-      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-
     steps:
     - name: Setup .NET
       uses: actions/setup-dotnet@v5
@@ -147,12 +142,17 @@ jobs:
       with:
         name: nuget
         path: nuget/
+    - name: NuGet login
+      id: login
+      uses: NuGet/login@v1
+      with:
+        user: VoidBaroness
     - name: Publish to NuGet
-      if: env.NUGET_API_KEY != ''
       run: |-
         dotnet nuget push nuget/*.nupkg \
-          --api-key $NUGET_API_KEY \
-          --source https://api.nuget.org/v3/index.json
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+          --source https://api.nuget.org/v3/index.json \
+          --skip-duplicate
 
   # Publish to GitHub releases to keep release history on the repository (needed for this workflow to work properly
   # but is also nice for multiple other reasons such as auto-tagging *after* a build success)
